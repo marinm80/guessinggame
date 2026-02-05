@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A fun number guessing game where you try to guess the secret number">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main game container -->
+    <main class="game">
+        <!-- Header section with title and instructions -->
+        <header class="game__header">
+            <h1 class="game__title">🎮 Number Guessing Game</h1>
+            <p class="game__instructions">Guess a number between <strong>1</strong> and <strong>100</strong></p>
+        </header>
+
+        <!-- Game content section -->
+        <section class="game__content">
+            <!-- Display area for game messages -->
+            <article class="game__feedback">
+                <p class="game__message" id="message">Make your first guess!</p>
+                <p class="game__attempts" id="attempts">Attempts: <span class="game__attempts-count">0</span></p>
+            </article>
+
+            <!-- Input form for user guess -->
+            <form class="game__form" id="guessForm">
+                <div class="game__input-group">
+                    <label for="guessInput" class="game__label">Your Guess:</label>
+                    <input 
+                        type="number" 
+                        id="guessInput" 
+                        class="game__input" 
+                        min="1" 
+                        max="100" 
+                        placeholder="Enter a number"
+                        required
+                        autofocus
+                    >
+                </div>
+                <button type="submit" class="game__button game__button--submit">Submit Guess</button>
+            </form>
+
+            <!-- Game controls -->
+            <div class="game__controls">
+                <button class="game__button game__button--reset" id="resetBtn">New Game</button>
+            </div>
+        </section>
+
+        <!-- Footer with game statistics -->
+        <footer class="game__footer">
+            <div class="game__stats">
+                <div class="game__stat">
+                    <span class="game__stat-label">Best Score:</span>
+                    <span class="game__stat-value" id="bestScore">-</span>
+                </div>
+                <div class="game__stat">
+                    <span class="game__stat-label">Games Played:</span>
+                    <span class="game__stat-value" id="gamesPlayed">0</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

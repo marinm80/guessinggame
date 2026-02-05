@@ -1,0 +1,316 @@
+/* ===================================
+   CSS RESET & BASE STYLES
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Root variables for consistent theming */
+:root {
+    --primary-color: #6366f1;
+    --secondary-color: #8b5cf6;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border-radius: 12px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #1e293b 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    /* Flexbox for centering content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===================================
+   GAME BLOCK (BEM)
+   =================================== */
+
+/* Main game container - Grid layout */
+.game {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 500px;
+    width: 100%;
+    padding: 40px;
+    /* Grid layout for main sections */
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 30px;
+}
+
+/* ===================================
+   GAME HEADER (BEM Element)
+   =================================== */
+.game__header {
+    text-align: center;
+    /* Flexbox for vertical stacking */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game__title {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.game__instructions {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.game__instructions strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* ===================================
+   GAME CONTENT (BEM Element)
+   =================================== */
+.game__content {
+    /* Flexbox for vertical stacking */
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* ===================================
+   GAME FEEDBACK (BEM Element)
+   =================================== */
+.game__feedback {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+    border: 2px solid rgba(99, 102, 241, 0.2);
+    /* Flexbox for centering content */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game__message {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-color);
+    min-height: 30px;
+}
+
+/* BEM Modifier for message states */
+.game__message--success {
+    color: var(--success-color);
+    animation: bounce 0.5s ease;
+}
+
+.game__message--error {
+    color: var(--error-color);
+}
+
+.game__message--warning {
+    color: var(--warning-color);
+}
+
+.game__attempts {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.game__attempts-count {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* ===================================
+   GAME FORM (BEM Element)
+   =================================== */
+.game__form {
+    /* Flexbox for vertical stacking */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.game__input-group {
+    /* Flexbox for label and input */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.game__label {
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.game__input {
+    padding: 15px;
+    font-size: 1.1rem;
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    border-radius: var(--border-radius);
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    text-align: center;
+    font-weight: 600;
+}
+
+.game__input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.game__input::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* ===================================
+   GAME BUTTONS (BEM Element)
+   =================================== */
+.game__button {
+    padding: 15px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* BEM Modifier for submit button */
+.game__button--submit {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+.game__button--submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+.game__button--submit:active {
+    transform: translateY(0);
+}
+
+/* BEM Modifier for reset button */
+.game__button--reset {
+    background: transparent;
+    color: var(--text-muted);
+    border: 2px solid var(--text-muted);
+}
+
+.game__button--reset:hover {
+    color: var(--text-color);
+    border-color: var(--text-color);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* BEM Modifier for disabled state */
+.game__button--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ===================================
+   GAME CONTROLS (BEM Element)
+   =================================== */
+.game__controls {
+    /* Flexbox for centering button */
+    display: flex;
+    justify-content: center;
+}
+
+/* ===================================
+   GAME FOOTER (BEM Element)
+   =================================== */
+.game__footer {
+    border-top: 2px solid rgba(99, 102, 241, 0.2);
+    padding-top: 20px;
+}
+
+.game__stats {
+    /* Grid layout for statistics */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.game__stat {
+    text-align: center;
+    padding: 15px;
+    background: rgba(99, 102, 241, 0.05);
+    border-radius: var(--border-radius);
+    /* Flexbox for vertical stacking */
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.game__stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.game__stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ===================================
+   ANIMATIONS
+   =================================== */
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 600px) {
+    .game {
+        padding: 25px;
+    }
+
+    .game__title {
+        font-size: 2rem;
+    }
+
+    .game__message {
+        font-size: 1rem;
+    }
+
+    .game__stats {
+        grid-template-columns: 1fr;
+    }
+}
